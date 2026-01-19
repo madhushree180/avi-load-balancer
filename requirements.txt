@@ -1,0 +1,23 @@
+# Avi Load Balancer Test Automation Framework Requirements
+
+# HTTP requests and API interactions
+requests==2.31.0
+urllib3==2.0.7
+
+# YAML configuration parsing
+PyYAML==6.0.1
+
+# Testing and assertions
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Web framework for backend API
+flask==3.0.0
+flask-cors==4.0.0
+
+# Logging and monitoring
+python-logging-loki==0.3.2
+
+# Utilities
+python-dotenv==1.0.0
+colorama==0.4.6

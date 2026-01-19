@@ -1,0 +1,73 @@
+# Test Cases Configuration
+
+test_cases:
+  # Test Case 1: Disable Virtual Service backend-vs-t1r_1000-1
+  - name: "TC001_Disable_BackendVS_T1R_1000_1"
+    description: "Disable the virtual service backend-vs-t1r_1000-1 and validate the change"
+    
+    target:
+      virtual_service_name: "backend-vs-t1r_1000-1"
+    
+    stages:
+      prefetch:
+        fetch_tenants: true
+        fetch_virtual_services: true
+        fetch_service_engines: true
+      
+      pre_validation:
+        enabled: true
+        validate_enabled: true
+      
+      trigger:
+        action: "disable"  # Options: disable, enable
+      
+      post_validation:
+        enabled: true
+        validate_state: true
+    
+    mock_components:
+      ssh:
+        enabled: true
+        host: "10.10.10.100"
+        port: 22
+        commands:
+          - "systemctl status avi-controller"
+          - "cat /var/log/avi/virtualservice.log"
+      
+      rdp:
+        enabled: false
+        host: "10.10.10.101"
+        port: 3389
+
+  # Test Case 2: Another parallel test case (example)
+  - name: "TC002_Validate_Another_VS"
+    description: "Validate another virtual service state"
+    
+    target:
+      virtual_service_name: "backend-vs-t1r_1000-1"
+    
+    stages:
+      prefetch:
+        fetch_tenants: true
+        fetch_virtual_services: true
+        fetch_service_engines: false
+      
+      pre_validation:
+        enabled: true
+        validate_enabled: false  # Skip enabled validation
+      
+      trigger:
+        action: "enable"  # Re-enable the VS
+      
+      post_validation:
+        enabled: true
+        validate_state: true
+    
+    mock_components:
+      ssh:
+        enabled: false
+      
+      rdp:
+        enabled: true
+        host: "10.10.10.102"
+        port: 3389
